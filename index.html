@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>daily cha — Menu & Bill</title>
+  <title>daily cha — Menu</title>
   <style>
     :root {
       --bg: #f6f7f2;
@@ -11,13 +11,12 @@
       --text: #223024;
       --text-muted: #617063;
       --primary: #4e6b48;
-      --primary-dark: #223024;
       --primary-soft: #e6ede2;
       --border: #dce3d8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 92px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 64px; }
 
     .header {
       position: sticky; top: 0; background: rgba(246,247,242,0.95); backdrop-filter: blur(8px);
@@ -32,11 +31,9 @@
       border: none; background: transparent; outline: none; width: 100%; font-size: 14px; margin-left: 6px; color: var(--text);
     }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
     .shop-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
-    .shop-name { font-size: 32px; font-weight: 900; color: var(--primary); margin-bottom: 6px; }
-    .shop-info { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 10px; }
-    .shop-info a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .shop-name { font-size: 30px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
     .shop-note {
       background: var(--primary-soft); border: 1px solid var(--border); border-radius: 12px;
       padding: 10px 14px; font-size: 13px; color: var(--text); line-height: 1.5;
@@ -56,67 +53,16 @@
     .section-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
 
     .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (max-width: 680px) { .menu-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .menu-grid { grid-template-columns: 1fr; } }
 
     .card {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
       border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--surface);
     }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .item-name { font-size: 16px; font-weight: 700; }
     .item-price { font-size: 15px; font-weight: 800; color: var(--primary); white-space: nowrap; }
     .item-desc { font-size: 13px; color: var(--text-muted); line-height: 1.45; margin-top: 4px; }
-
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn-add {
-      border: 1px solid var(--primary); background: var(--primary); color: #fff;
-      border-radius: 10px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .btn-add.secondary {
-      background: var(--primary-soft); color: var(--primary-dark); border-color: var(--border);
-    }
-    .btn-add:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    #billBar {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: var(--primary-dark); color: #fff;
-      padding: 12px 16px; display: none; justify-content: space-between; align-items: center; gap: 12px; z-index: 200;
-    }
-    #billBar button {
-      background: var(--primary-soft); color: var(--primary-dark); border: none;
-      border-radius: 999px; padding: 9px 16px; font-weight: 800; cursor: pointer;
-    }
-
-    #billModal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.48);
-      z-index: 300; align-items: flex-end; justify-content: center;
-    }
-    .modal-sheet {
-      background: #fff; color: var(--text); width: 100%; max-width: 680px;
-      border-radius: 18px 18px 0 0; padding: 18px; max-height: 85vh; overflow: auto;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .bill-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 0; border-bottom: 1px solid var(--border);
-    }
-    .qty-box { display: flex; align-items: center; gap: 6px; }
-    .qty-box button {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg); font-weight: 700; cursor: pointer;
-    }
-    .extras-box { margin-top: 12px; font-size: 13px; color: var(--text-muted); }
-    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .modal-actions button {
-      flex: 1; min-width: 120px; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); color: #fff; border: none; }
-    .btn-ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .toast {
-      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
-      background: var(--primary-dark); color: #fff; padding: 8px 14px; border-radius: 999px;
-      font-size: 13px; display: none; z-index: 400;
-    }
   </style>
 </head>
 <body>
@@ -130,51 +76,23 @@
 
   <main class="container">
     <div class="shop-meta">Đơn vị giá: nghìn đồng (ví dụ 35/40 = 35k / 40k)</div>
-    <h1 class="shop-name">daily cha</h1>
-    <div class="shop-info">
-      <div>📍 716/2/5 Lê Duẩn, Khu Cầu Xéo, Long Thành, Đồng Nai</div>
-      <div>
-        <a href="https://maps.google.com/?q=716/2/5+L%C3%AA+Du%E1%BA%A9n,+Khu+C%E1%BA%A7u+X%C3%A9o,+Long+Th%C3%A0nh,+%C4%90%E1%BB%93ng+Nai" target="_blank" rel="noopener">Mở bản đồ →</a>
-        · <a href="javascript:void(0)" onclick="copyAddress()">Sao chép địa chỉ</a>
-      </div>
-    </div>
-    <div class="shop-note">
-      Matcha mặc định là MK4 · Thêm 1g MK4 (chỉ Matcha): <strong>+5</strong> · Half - Half / Oatside: <strong>+5</strong>
-    </div>
+<h1 class="shop-name">daily cha</h1>
+<div class="shop-info" style="font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:10px;">
+  <div>📍 716/2/5 Lê Duẩn, Khu Cầu Xéo, Long Thành, Đồng Nai</div>
+  <div>
+    <a href="https://maps.app.goo.gl/P9g3MnZU1FQnnGjf9"
+       target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:none;">
+      Mở bản đồ →
+    </a>
+  </div>
+</div>
+<div class="shop-note">
+  Matcha mặc định là MK4 · Thêm 1g MK4: <strong>+5</strong> · Half - Half / Oatside: <strong>+5</strong>
+</div>
 
     <div class="tabs" id="categoryTabs"></div>
     <div id="menuContainer"></div>
   </main>
-
-  <div id="billBar">
-    <div>
-      <div id="billSummary" style="font-weight:800;font-size:15px;">0 món · 0k</div>
-      <div style="font-size:12px;opacity:.85;">Bấm để chỉnh số lượng, phụ thu & xuất bill</div>
-    </div>
-    <button onclick="openBillModal()">Xem bill</button>
-  </div>
-
-  <div id="billModal" onclick="if(event.target===this)closeBillModal()">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <strong style="font-size:17px;">Bill tạm tính — daily cha</strong>
-        <button onclick="closeBillModal()" style="border:none;background:none;font-size:20px;cursor:pointer;">✕</button>
-      </div>
-      <div id="billItems"></div>
-      <div id="extrasBox" class="extras-box"></div>
-
-      <textarea id="billNote" placeholder="Ghi chú (ít ngọt, ít đá, tên khách...)" style="width:100%;margin-top:12px;padding:9px;border:1px solid var(--border);border-radius:10px;" rows="2"></textarea>
-      <div id="billTotalBox" style="margin-top:10px;font-size:16px;font-weight:800;color:var(--primary);"></div>
-
-      <div class="modal-actions">
-        <button class="btn-primary" onclick="copyBillText()">Sao chép bill</button>
-        <button class="btn-ghost" onclick="downloadBillTxt()">Tải bill (.txt)</button>
-        <button class="btn-ghost" onclick="clearBill()">Xoá bill</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
 
   <script>
     const menuData = [
@@ -182,105 +100,82 @@
         category: "HoujiCha",
         desc: "Trà rang thơm nhẹ, dễ uống.",
         items: [
-          { name: "Houjicha Cold Whisk", desc: "Houjicha whisk với sữa lạnh", sizes: [{ label: "M", price: 35 }, { label: "L", price: 40 }] },
-          { name: "Creamy Houjicha", desc: "Houjicha Coldwhisk, kem dẻo", sizes: [{ label: "M", price: 38 }, { label: "L", price: 45 }] },
-          { name: "Ice Cream Coco", desc: "Houjicha coldwhisk, Kem dừa", sizes: [{ label: "M", price: 50 }, { label: "L", price: 55 }] }
+          { name: "Houjicha Cold Whisk", desc: "Houjicha whisk với sữa lạnh", price: "35/40" },
+          { name: "Creamy Houjicha", desc: "Houjicha Coldwhisk, kem dẻo", price: "38/45" },
+          { name: "Ice Cream Coco", desc: "Houjicha coldwhisk, Kem dừa", price: "50/55" }
         ]
       },
       {
         category: "YOGURT/MILK",
         desc: "Sữa chua / sữa tươi kết hợp mứt và kem dẻo.",
         items: [
-          { name: "Strawberry", desc: "Sữa chua/sữa tươi, mứt dâu, dâu sấy, kem dẻo", sizes: [{ label: "M", price: 40 }, { label: "L", price: 45 }] },
-          { name: "Blueberry", desc: "Sữa chua/sữa tươi, mứt việt quất, sữa chua sấy, kem dẻo", sizes: [{ label: "M", price: 40 }, { label: "L", price: 45 }] },
-          { name: "Mango", desc: "Sữa chua/sữa tươi, mứt xoài, xoài sấy, kem dẻo", sizes: [{ label: "M", price: 40 }, { label: "L", price: 45 }] }
+          { name: "Strawberry", desc: "Sữa chua/sữa tươi, mứt dâu, dâu sấy, kem dẻo", price: "40/45" },
+          { name: "Blueberry", desc: "Sữa chua/sữa tươi, mứt việt quất, sữa chua sấy, kem dẻo", price: "40/45" },
+          { name: "Mango", desc: "Sữa chua/sữa tươi, mứt xoài, xoài sấy, kem dẻo", price: "40/45" }
         ]
       },
       {
         category: "Cold Brew",
         desc: "Cà phê ủ lạnh và biến tấu trái cây.",
         items: [
-          { name: "Cold Brew Original", desc: "Cà phê ủ lạnh nguyên bản", sizes: [{ label: "Chuẩn", price: 35 }] },
-          { name: "Cold Brew Chanh vàng", desc: "Cà phê ủ lạnh, Chanh vàng ngâm", sizes: [{ label: "Chuẩn", price: 40 }] },
-          { name: "Cold Brew kem Chanh vàng", desc: "Cà phê ủ lạnh, chanh vàng ngâm, kem chanh", sizes: [{ label: "Chuẩn", price: 55 }] },
-          { name: "Cold Brew Coco", desc: "Cà phê ủ lạnh, nước dừa tươi", sizes: [{ label: "Chuẩn", price: 40 }] },
-          { name: "Cold Brew Cam", desc: "Cà phê ủ lạnh, nước cam tươi", sizes: [{ label: "Chuẩn", price: 40 }] },
-          { name: "Cold Brew Vải Hoa Hồng", desc: "Cà phê ủ lạnh, vải hoa hồng", sizes: [{ label: "Chuẩn", price: 40 }] },
-          { name: "Cold Brew Bưởi Hồng", desc: "Cà phê ủ lạnh, Bưởi hồng", sizes: [{ label: "Chuẩn", price: 40 }] },
-          { name: "Cold Brew Chanh dây", desc: "Cà phê ủ lạnh, chanh dây", sizes: [{ label: "Chuẩn", price: 40 }] },
-          { name: "Cold Brew Hibiscus", desc: "Cà phê ủ lạnh, Hoa Atiso đỏ", sizes: [{ label: "Chuẩn", price: 40 }] }
+          { name: "Cold Brew Original", desc: "Cà phê ủ lạnh nguyên bản", price: "35" },
+          { name: "Cold Brew Chanh vàng", desc: "Cà phê ủ lạnh, Chanh vàng ngâm", price: "40" },
+          { name: "Cold Brew kem Chanh vàng", desc: "Cà phê ủ lạnh, chanh vàng ngâm, kem chanh", price: "55" },
+          { name: "Cold Brew Coco", desc: "Cà phê ủ lạnh, nước dừa tươi", price: "40" },
+          { name: "Cold Brew Cam", desc: "Cà phê ủ lạnh, nước cam tươi", price: "40" },
+          { name: "Cold Brew Vải Hoa Hồng", desc: "Cà phê ủ lạnh, vải hoa hồng", price: "40" },
+          { name: "Cold Brew Bưởi Hồng", desc: "Cà phê ủ lạnh, Bưởi hồng", price: "40" },
+          { name: "Cold Brew Chanh dây", desc: "Cà phê ủ lạnh, chanh dây", price: "40" },
+          { name: "Cold Brew Hibiscus", desc: "Cà phê ủ lạnh, Hoa Atiso đỏ", price: "40" }
         ]
       },
       {
         category: "Matcha",
         desc: "Matcha mặc định là MK4.",
         items: [
-          { name: "Matcha Cold Whisk", desc: "Matcha whisk với sữa lạnh", sizes: [{ label: "M", price: 40 }, { label: "L", price: 45 }] },
-          { name: "Matcha Caramel", desc: "Matcha coldwhisk, sốt caramel", sizes: [{ label: "M", price: 45 }, { label: "L", price: 50 }] },
-          { name: "Matcha Earlgrey", desc: "Matcha coldwhisk, Syrup Bá tước", sizes: [{ label: "M", price: 45 }, { label: "L", price: 50 }] },
-          { name: "Creamy Matcha", desc: "Matcha coldwhisk, kem dẻo", sizes: [{ label: "M", price: 45 }, { label: "L", price: 50 }] },
-          { name: "Oreo Matcha", desc: "Matcha coldwhisk, bánh oreo, kem dẻo", sizes: [{ label: "M", price: 45 }, { label: "L", price: 52 }] },
-          { name: "Ice Cream Matcha", desc: "Matcha coldwhisk, Kem matcha", sizes: [{ label: "M", price: 50 }, { label: "L", price: 55 }] },
-          { name: "Ice Cream Coco", desc: "Matcha coldwhisk, Kem dừa", sizes: [{ label: "M", price: 50 }, { label: "L", price: 55 }] },
-          { name: "Ice Cream Choco", desc: "Matcha coldwhisk, Kem socola", sizes: [{ label: "M", price: 50 }, { label: "L", price: 55 }] },
-          { name: "Tiramisu Matcha", desc: "Matcha Coldwhisk, bánh tiramisu", sizes: [{ label: "M", price: 50 }, { label: "L", price: 55 }] },
-          { name: "Fruit Jam Matcha", desc: "Matcha coldwhisk, mứt trái cây, món sấy", sizes: [{ label: "M", price: 47 }, { label: "L", price: 52 }] },
-          { name: "Coco Clear Matcha", desc: "Matcha whisk với nước, nước dừa", sizes: [{ label: "M", price: 45 }, { label: "L", price: 50 }] },
-          { name: "Coco Cloudy Matcha", desc: "Matcha coldwhisk whipping, nước dừa", sizes: [{ label: "M", price: 45 }, { label: "L", price: 52 }] }
+          { name: "Matcha Cold Whisk", desc: "Matcha whisk với sữa lạnh", price: "40/45" },
+          { name: "Matcha Caramel", desc: "Matcha coldwhisk, sốt caramel", price: "45/50" },
+          { name: "Matcha Earlgrey", desc: "Matcha coldwhisk, Syrup Bá tước", price: "45/50" },
+          { name: "Creamy Matcha", desc: "Matcha coldwhisk, kem dẻo", price: "45/50" },
+          { name: "Oreo Matcha", desc: "Matcha coldwhisk, bánh oreo, kem dẻo", price: "45/52" },
+          { name: "Ice Cream Matcha", desc: "Matcha coldwhisk, Kem matcha", price: "50/55" },
+          { name: "Ice Cream Coco", desc: "Matcha coldwhisk, Kem dừa", price: "50/55" },
+          { name: "Ice Cream Choco", desc: "Matcha coldwhisk, Kem socola", price: "50/55" },
+          { name: "Tiramisu Matcha", desc: "Matcha Coldwhisk, bánh tiramisu", price: "50/55" },
+          { name: "Fruit Jam Matcha", desc: "Matcha coldwhisk, mứt trái cây, món sấy", price: "47/52" },
+          { name: "Coco Clear Matcha", desc: "Matcha whisk với nước, nước dừa", price: "45/50" },
+          { name: "Coco Cloudy Matcha", desc: "Matcha coldwhisk whipping, nước dừa", price: "45/52" }
         ]
       },
       {
         category: "Cacao",
         desc: "Cacao đậm vị và các biến tấu.",
         items: [
-          { name: "Cacao Đá", desc: "Cacao đậm vị", sizes: [{ label: "M", price: 28 }, { label: "L", price: 35 }] },
-          { name: "Cacao Latte", desc: "Cacao, sữa tươi", sizes: [{ label: "M", price: 32 }, { label: "L", price: 38 }] },
-          { name: "Cacao Mint", desc: "Cacao sữa tươi, Syrup bạc hà", sizes: [{ label: "M", price: 35 }, { label: "L", price: 42 }] },
-          { name: "Cacao Mint Oreo", desc: "Cacao sữa tươi, Syrup bạc hà, bánh oreo", sizes: [{ label: "M", price: 40 }, { label: "L", price: 45 }] },
-          { name: "Cacao Oreo", desc: "Cacao, bánh oreo, kem dẻo", sizes: [{ label: "M", price: 38 }, { label: "L", price: 42 }] },
-          { name: "Ice Cream Choco", desc: "Cacao, Kem socola", sizes: [{ label: "M", price: 45 }, { label: "L", price: 52 }] },
-          { name: "Cacao Creamy", desc: "Cacao, kem dẻo", sizes: [{ label: "M", price: 33 }, { label: "L", price: 40 }] }
+          { name: "Cacao Đá", desc: "Cacao đậm vị", price: "28/35" },
+          { name: "Cacao Latte", desc: "Cacao, sữa tươi", price: "32/38" },
+          { name: "Cacao Mint", desc: "Cacao sữa tươi, Syrup bạc hà", price: "35/42" },
+          { name: "Cacao Mint Oreo", desc: "Cacao sữa tươi, Syrup bạc hà, bánh oreo", price: "40/45" },
+          { name: "Cacao Oreo", desc: "Cacao, bánh oreo, kem dẻo", price: "38/42" },
+          { name: "Ice Cream Choco", desc: "Cacao, Kem socola", price: "45/52" },
+          { name: "Cacao Creamy", desc: "Cacao, kem dẻo", price: "33/40" }
         ]
       },
       {
         category: "Topping",
         desc: "Topping gọi thêm.",
         items: [
-          { name: "Kem dẻo", desc: "Topping thêm", sizes: [{ label: "Topping", price: 10 }] },
-          { name: "Ice Cream", desc: "Topping thêm", sizes: [{ label: "Topping", price: 10 }] },
-          { name: "Bánh Tiramisu", desc: "Topping thêm", sizes: [{ label: "Topping", price: 55 }] },
-          { name: "Mứt trái cây", desc: "Chưa niêm yết giá trên ảnh (--)", sizes: [] }
+          { name: "Kem dẻo", desc: "Topping thêm", price: "10" },
+          { name: "Ice Cream", desc: "Topping thêm", price: "10" },
+          { name: "Bánh Tiramisu", desc: "Topping thêm", price: "55" },
+          { name: "Mứt trái cây", desc: "Chưa niêm yết giá trên ảnh (--)", price: "--" }
         ]
       }
     ];
 
     let activeCategory = "Tất cả";
-    const cart = [];
     const tabsEl = document.getElementById("categoryTabs");
     const containerEl = document.getElementById("menuContainer");
     const searchEl = document.getElementById("searchInput");
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 1800);
-    }
-
-    function copyAddress() {
-      navigator.clipboard?.writeText("716/2/5 Lê Duẩn, Khu Cầu Xéo, Long Thành, Đồng Nai");
-      showToast("Đã sao chép địa chỉ");
-    }
-
-    function formatSizesText(sizes) {
-      if (!sizes.length) return "--";
-      return sizes.map(s => s.price).join("/");
-    }
-
-    function hasMatchaInCart() {
-      return cart.some(x => x.category === "Matcha");
-    }
 
     function renderTabs() {
       const cats = ["Tất cả", ...menuData.map(g => g.category)];
@@ -299,11 +194,11 @@
       const keyword = searchEl.value.toLowerCase().trim();
       let html = "";
 
-      menuData.forEach((group, gIdx) => {
+      menuData.forEach(group => {
         if (activeCategory !== "Tất cả" && group.category !== activeCategory) return;
-        const filtered = group.items
-          .map((item, iIdx) => ({ item, iIdx }))
-          .filter(({ item }) => item.name.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword));
+        const filtered = group.items.filter(item =>
+          item.name.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword)
+        );
         if (!filtered.length) return;
 
         html += `
@@ -314,178 +209,21 @@
             </div>
             <p class="section-desc">${group.desc}</p>
             <div class="menu-grid">
-              ${filtered.map(({ item, iIdx }) => {
-                const buttons = item.sizes.length
-                  ? item.sizes.map((s, sIdx) =>
-                      `<button class="btn-add ${sIdx > 0 ? 'secondary' : ''}" onclick="addItem(${gIdx},${iIdx},${sIdx})">+ ${s.label} (${s.price}k)</button>`
-                    ).join("")
-                  : `<button class="btn-add" disabled>Chưa có giá</button>`;
-                return `
-                  <div class="card">
-                    <div>
-                      <div class="item-top">
-                        <div class="item-name">${item.name}</div>
-                        <div class="item-price">${formatSizesText(item.sizes)}</div>
-                      </div>
-                      <div class="item-desc">${item.desc}</div>
-                    </div>
-                    <div class="card-actions">${buttons}</div>
+              ${filtered.map(item => `
+                <div class="card">
+                  <div class="item-top">
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-price">${item.price}</div>
                   </div>
-                `;
-              }).join("")}
+                  <div class="item-desc">${item.desc}</div>
+                </div>
+              `).join("")}
             </div>
           </section>
         `;
       });
 
-      containerEl.innerHTML = html || `<p style="text-align:center;padding:40px;color:#617063;">Không tìm thấy món phù hợp.</p>`;
-    }
-
-    function addItem(gIdx, iIdx, sIdx) {
-      const group = menuData[gIdx];
-      const item = group.items[iIdx];
-      const size = item.sizes[sIdx];
-      if (!size) return;
-      const key = `${group.category}__${item.name}__${size.label}`;
-      const found = cart.find(x => x.key === key);
-      if (found) found.qty += 1;
-      else {
-        cart.push({
-          key,
-          category: group.category,
-          name: item.name,
-          sizeLabel: size.label,
-          price: size.price,
-          qty: 1,
-          addMk4: false,
-          addMilk: false
-        });
-      }
-      renderBillBar();
-      showToast(`Đã thêm ${item.name} (${size.label})`);
-    }
-
-    function toggleLineExtra(idx, field) {
-      cart[idx][field] = !cart[idx][field];
-      renderBillModal();
-    }
-
-    function getLineUnitPrice(x) {
-      const mk4 = x.category === "Matcha" && x.addMk4 ? 5 : 0;
-      const milk = x.addMilk ? 5 : 0;
-      return x.price + mk4 + milk;
-    }
-
-    function getGrandTotal() {
-      return cart.reduce((s, x) => s + x.qty * getLineUnitPrice(x), 0);
-    }
-
-    function renderBillBar() {
-      const bar = document.getElementById("billBar");
-      const qty = cart.reduce((s, x) => s + x.qty, 0);
-      if (!qty) { bar.style.display = "none"; return; }
-      bar.style.display = "flex";
-      document.getElementById("billSummary").textContent = `${qty} món · ${getGrandTotal()}k`;
-    }
-
-    function changeQty(idx, delta) {
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      renderBillBar();
-      renderBillModal();
-    }
-
-    function clearBill() {
-      cart.length = 0;
-      document.getElementById("billNote").value = "";
-      renderBillBar();
-      renderBillModal();
-    }
-
-    function openBillModal() {
-      renderBillModal();
-      document.getElementById("billModal").style.display = "flex";
-    }
-
-    function closeBillModal() {
-      document.getElementById("billModal").style.display = "none";
-    }
-
-    function renderBillModal() {
-      const box = document.getElementById("billItems");
-      const extrasBox = document.getElementById("extrasBox");
-      if (!cart.length) {
-        box.innerHTML = `<p style="color:#617063;padding:12px 0;">Chưa có món nào trong bill.</p>`;
-        extrasBox.innerHTML = "";
-        document.getElementById("billTotalBox").textContent = "Tổng: 0k";
-        renderBillBar();
-        return;
-      }
-
-      box.innerHTML = cart.map((x, i) => {
-        const unit = getLineUnitPrice(x);
-        const isMatcha = x.category === "Matcha";
-        return `
-          <div class="bill-row">
-            <div>
-              <strong>${x.name}</strong> <span style="color:#617063;">(${x.sizeLabel})</span><br>
-              <small style="color:#617063;">${unit}k × ${x.qty} = <strong>${unit * x.qty}k</strong></small>
-              <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:10px;font-size:12px;">
-                ${isMatcha ? `<label><input type="checkbox" ${x.addMk4 ? "checked" : ""} onchange="toggleLineExtra(${i},'addMk4')"> +1g MK4 (+5k/ly)</label>` : ""}
-                <label><input type="checkbox" ${x.addMilk ? "checked" : ""} onchange="toggleLineExtra(${i},'addMilk')"> Half-Half/Oatside (+5k/ly)</label>
-              </div>
-            </div>
-            <div class="qty-box">
-              <button onclick="changeQty(${i},-1)">-</button>
-              <span>${x.qty}</span>
-              <button onclick="changeQty(${i},1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      extrasBox.innerHTML = hasMatchaInCart()
-        ? `<span>Tùy chọn <strong>+1g MK4</strong> chỉ áp dụng cho món <strong>Matcha</strong>.</span>`
-        : `<span>Bill chưa có món Matcha nên ẩn tùy chọn <strong>+1g MK4</strong>.</span>`;
-
-      document.getElementById("billTotalBox").textContent = `Tổng: ${getGrandTotal()}k`;
-      renderBillBar();
-    }
-
-    function buildBillText() {
-      const note = document.getElementById("billNote").value.trim();
-      const lines = cart.map(x => {
-        const opts = [];
-        if (x.category === "Matcha" && x.addMk4) opts.push("+1g MK4");
-        if (x.addMilk) opts.push("Half-Half/Oatside");
-        const optText = opts.length ? ` [${opts.join(", ")}]` : "";
-        return `- ${x.qty}x ${x.name} (${x.sizeLabel})${optText}: ${x.qty * getLineUnitPrice(x)}k`;
-      });
-      return [
-        "BILL DAILY CHA",
-        "ĐC: 716/2/5 Lê Duẩn, Khu Cầu Xéo, Long Thành, Đồng Nai",
-        "----------------------------------------",
-        ...lines,
-        `Tổng cộng: ${getGrandTotal()}k`,
-        ...(note ? ["Ghi chú: " + note] : [])
-      ].join("\n");
-    }
-
-    function copyBillText() {
-      if (!cart.length) return showToast("Bill đang trống");
-      navigator.clipboard?.writeText(buildBillText());
-      showToast("Đã sao chép bill");
-    }
-
-    function downloadBillTxt() {
-      if (!cart.length) return showToast("Bill đang trống");
-      const blob = new Blob([buildBillText()], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "bill-daily-cha.txt";
-      a.click();
-      URL.revokeObjectURL(url);
+      containerEl.innerHTML = html || `<p style="text-align:center; padding:40px; color:#617063;">Không tìm thấy món phù hợp.</p>`;
     }
 
     searchEl.addEventListener("input", renderMenu);
