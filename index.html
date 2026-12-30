@@ -3,91 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menu Cacao Của Bạn</title>
+  <title>daily cha — Menu</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #1c1410;
-      --text-muted: #6b635e;
-      --primary: #3b1e0e;
-      --border: #eae6e3;
-      --badge-bg: #fff3e0;
-      --badge-text: #8d4e00;
+      --bg: #f6f7f2;
+      --surface: #ffffff;
+      --text: #223024;
+      --text-muted: #617063;
+      --primary: #4e6b48;
+      --primary-soft: #e6ede2;
+      --border: #dce3d8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 60px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 64px; }
 
     .header {
-      position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      position: sticky; top: 0; background: rgba(246,247,242,0.95); backdrop-filter: blur(8px);
       display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); z-index: 100;
     }
-    .logo { font-size: 24px; font-weight: 900; color: var(--primary); text-decoration: none; }
+    .logo { font-size: 24px; font-weight: 900; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
     .search-box {
-      flex: 1; display: flex; align-items: center; background: #f5f3f2; border-radius: 999px; padding: 8px 14px;
+      flex: 1; display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 14px;
     }
     .search-box input {
-      border: none; background: transparent; outline: none; width: 100%; font-size: 14px; margin-left: 6px;
+      border: none; background: transparent; outline: none; width: 100%; font-size: 14px; margin-left: 6px; color: var(--text);
     }
 
-    .container { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
     .shop-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
-    .shop-name { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
-    .shop-info { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-    .status-open { color: #2e7d32; font-weight: 600; }
+    .shop-name { font-size: 30px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
+    .shop-note {
+      background: var(--primary-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; font-size: 13px; color: var(--text); line-height: 1.5;
+    }
 
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 20px 0 10px; scrollbar-width: none; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 18px 0 8px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      white-space: nowrap; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border);
-      background: #fff; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .section-header { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 4px; }
-    .section-title { font-size: 20px; font-weight: 700; }
+    .section-title { font-size: 21px; font-weight: 800; color: var(--primary); }
     .section-count { font-size: 13px; color: var(--text-muted); }
-    .section-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+    .section-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
 
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (max-width: 640px) { .menu-grid { grid-template-columns: 1fr; } }
 
     .card {
-      display: flex; flex-direction: column; justify-content: space-between;
-      border: 1px solid var(--border); border-radius: 16px; padding: 14px; background: #fff;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--surface);
     }
-    .badge {
-      display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700;
-      background: var(--badge-bg); color: var(--badge-text); padding: 3px 8px; border-radius: 6px; margin-bottom: 6px;
-    }
-    .item-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-    .item-desc {
-      font-size: 13px; color: var(--text-muted); line-height: 1.45; margin-bottom: 12px;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .item-price { font-size: 15px; font-weight: 700; }
-    .out-of-stock { opacity: 0.55; }
-    .out-label { font-size: 12px; color: #c62828; font-weight: 600; margin-left: 6px; }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .item-name { font-size: 16px; font-weight: 700; }
+    .item-price { font-size: 15px; font-weight: 800; color: var(--primary); white-space: nowrap; }
+    .item-desc { font-size: 13px; color: var(--text-muted); line-height: 1.45; margin-top: 4px; }
   </style>
 </head>
 <body>
   <header class="header">
-    <a href="#" class="logo">tenquan</a>
+    <a href="#" class="logo">daily cha</a>
     <div class="search-box">
       <span>🔍</span>
-      <input type="text" id="searchInput" placeholder="Tìm món...">
+      <input type="text" id="searchInput" placeholder="Tìm món, topping...">
     </div>
   </header>
 
   <main class="container">
-    <div class="shop-meta">Cacao · Latte · Thạch trà</div>
-    <h1 class="shop-name">Tên Quán Của Bạn</h1>
-    <div class="shop-info">
-      <div>📍 Địa chỉ quán của bạn</div>
-      <div><span class="status-open">● Đang mở</span> · 9h30 – 21h</div>
-      <div>T2–T7: 9h30 – 21h · CN: 9h30 – 17h</div>
-    </div>
-
+   <div class="shop-meta">Đơn vị giá: nghìn đồng (ví dụ 35/40 = 35k / 40k)</div>
+<h1 class="shop-name">daily cha</h1>
+<div class="shop-info" style="font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:10px;">
+  <div>📍 716/2/5 Lê Duẩn, Khu Cầu Xéo, Long Thành, Đồng Nai</div>
+  <div>
+    <a href="https://maps.app.goo.gl/BGACoWJdiiw8zrtZ8"
+       target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:none;">
+      Mở bản đồ →
+    </a>
+  </div>
+</div>
+<div class="shop-note">
+  Matcha mặc định là MK4 · Thêm 1g MK4: <strong>+5</strong> · Half - Half / Oatside: <strong>+5</strong>
+</div>
     <div class="tabs" id="categoryTabs"></div>
     <div id="menuContainer"></div>
   </main>
@@ -95,12 +96,77 @@
   <script>
     const menuData = [
       {
-        category: "Cacao",
-        desc: "Cacao đậm vị, béo vừa và pha mới mỗi ngày.",
+        category: "HoujiCha",
+        desc: "Trà rang thơm nhẹ, dễ uống.",
         items: [
-          { name: "Cacao đá nguyên chất", desc: "Cacao Trinitario đắng đậm, ít ngọt.", price: "35.000 ₫", badge: "Bán chạy" },
-          { name: "Cacao Latte", desc: "Sữa tươi béo nhẹ hòa quyện cùng cacao.", price: "38.000 ₫", badge: "Được yêu thích" },
-          { name: "Cacao kem sữa", desc: "Kem sữa mặn béo mịn phủ trên nền cacao.", price: "42.000 ₫", soldOut: true }
+          { name: "Houjicha Cold Whisk", desc: "Houjicha whisk với sữa lạnh", price: "35/40" },
+          { name: "Creamy Houjicha", desc: "Houjicha Coldwhisk, kem dẻo", price: "38/45" },
+          { name: "Ice Cream Coco", desc: "Houjicha coldwhisk, Kem dừa", price: "50/55" }
+        ]
+      },
+      {
+        category: "YOGURT/MILK",
+        desc: "Sữa chua / sữa tươi kết hợp mứt và kem dẻo.",
+        items: [
+          { name: "Strawberry", desc: "Sữa chua/sữa tươi, mứt dâu, dâu sấy, kem dẻo", price: "40/45" },
+          { name: "Blueberry", desc: "Sữa chua/sữa tươi, mứt việt quất, sữa chua sấy, kem dẻo", price: "40/45" },
+          { name: "Mango", desc: "Sữa chua/sữa tươi, mứt xoài, xoài sấy, kem dẻo", price: "40/45" }
+        ]
+      },
+      {
+        category: "Cold Brew",
+        desc: "Cà phê ủ lạnh và biến tấu trái cây.",
+        items: [
+          { name: "Cold Brew Original", desc: "Cà phê ủ lạnh nguyên bản", price: "35" },
+          { name: "Cold Brew Chanh vàng", desc: "Cà phê ủ lạnh, Chanh vàng ngâm", price: "40" },
+          { name: "Cold Brew kem Chanh vàng", desc: "Cà phê ủ lạnh, chanh vàng ngâm, kem chanh", price: "55" },
+          { name: "Cold Brew Coco", desc: "Cà phê ủ lạnh, nước dừa tươi", price: "40" },
+          { name: "Cold Brew Cam", desc: "Cà phê ủ lạnh, nước cam tươi", price: "40" },
+          { name: "Cold Brew Vải Hoa Hồng", desc: "Cà phê ủ lạnh, vải hoa hồng", price: "40" },
+          { name: "Cold Brew Bưởi Hồng", desc: "Cà phê ủ lạnh, Bưởi hồng", price: "40" },
+          { name: "Cold Brew Chanh dây", desc: "Cà phê ủ lạnh, chanh dây", price: "40" },
+          { name: "Cold Brew Hibiscus", desc: "Cà phê ủ lạnh, Hoa Atiso đỏ", price: "40" }
+        ]
+      },
+      {
+        category: "Matcha",
+        desc: "Matcha mặc định là MK4.",
+        items: [
+          { name: "Matcha Cold Whisk", desc: "Matcha whisk với sữa lạnh", price: "40/45" },
+          { name: "Matcha Caramel", desc: "Matcha coldwhisk, sốt caramel", price: "45/50" },
+          { name: "Matcha Earlgrey", desc: "Matcha coldwhisk, Syrup Bá tước", price: "45/50" },
+          { name: "Creamy Matcha", desc: "Matcha coldwhisk, kem dẻo", price: "45/50" },
+          { name: "Oreo Matcha", desc: "Matcha coldwhisk, bánh oreo, kem dẻo", price: "45/52" },
+          { name: "Ice Cream Matcha", desc: "Matcha coldwhisk, Kem matcha", price: "50/55" },
+          { name: "Ice Cream Coco", desc: "Matcha coldwhisk, Kem dừa", price: "50/55" },
+          { name: "Ice Cream Choco", desc: "Matcha coldwhisk, Kem socola", price: "50/55" },
+          { name: "Tiramisu Matcha", desc: "Matcha Coldwhisk, bánh tiramisu", price: "50/55" },
+          { name: "Fruit Jam Matcha", desc: "Matcha coldwhisk, mứt trái cây, món sấy", price: "47/52" },
+          { name: "Coco Clear Matcha", desc: "Matcha whisk với nước, nước dừa", price: "45/50" },
+          { name: "Coco Cloudy Matcha", desc: "Matcha coldwhisk whipping, nước dừa", price: "45/52" }
+        ]
+      },
+      {
+        category: "Cacao",
+        desc: "Cacao đậm vị và các biến tấu.",
+        items: [
+          { name: "Cacao Đá", desc: "Cacao đậm vị", price: "28/35" },
+          { name: "Cacao Latte", desc: "Cacao, sữa tươi", price: "32/38" },
+          { name: "Cacao Mint", desc: "Cacao sữa tươi, Syrup bạc hà", price: "35/42" },
+          { name: "Cacao Mint Oreo", desc: "Cacao sữa tươi, Syrup bạc hà, bánh oreo", price: "40/45" },
+          { name: "Cacao Oreo", desc: "Cacao, bánh oreo, kem dẻo", price: "38/42" },
+          { name: "Ice Cream Choco", desc: "Cacao, Kem socola", price: "45/52" },
+          { name: "Cacao Creamy", desc: "Cacao, kem dẻo", price: "33/40" }
+        ]
+      },
+      {
+        category: "Topping",
+        desc: "Topping gọi thêm.",
+        items: [
+          { name: "Kem dẻo", desc: "Topping thêm", price: "10" },
+          { name: "Ice Cream", desc: "Topping thêm", price: "10" },
+          { name: "Bánh Tiramisu", desc: "Topping thêm", price: "55" },
+          { name: "Mứt trái cây", desc: "Chưa niêm yết giá trên ảnh (--)", price: "--" }
         ]
       }
     ];
@@ -113,7 +179,7 @@
     function renderTabs() {
       const cats = ["Tất cả", ...menuData.map(g => g.category)];
       tabsEl.innerHTML = cats.map(c =>
-        `<button class="tab-btn ${c === activeCategory ? 'active' : ''}" onclick="selectCategory('${c}')">${c}</button>`
+        `<button class="tab-btn ${c === activeCategory ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
       ).join("");
     }
 
@@ -126,12 +192,14 @@
     function renderMenu() {
       const keyword = searchEl.value.toLowerCase().trim();
       let html = "";
+
       menuData.forEach(group => {
         if (activeCategory !== "Tất cả" && group.category !== activeCategory) return;
         const filtered = group.items.filter(item =>
           item.name.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword)
         );
         if (!filtered.length) return;
+
         html += `
           <section>
             <div class="section-header">
@@ -141,23 +209,20 @@
             <p class="section-desc">${group.desc}</p>
             <div class="menu-grid">
               ${filtered.map(item => `
-                <div class="card ${item.soldOut ? 'out-of-stock' : ''}">
-                  <div>
-                    ${item.badge ? `<span class="badge">${item.badge}</span>` : ''}
+                <div class="card">
+                  <div class="item-top">
                     <div class="item-name">${item.name}</div>
-                    <div class="item-desc">${item.desc}</div>
+                    <div class="item-price">${item.price}</div>
                   </div>
-                  <div class="item-price">
-                    ${item.price}
-                    ${item.soldOut ? `<span class="out-label">Tạm hết</span>` : ''}
-                  </div>
+                  <div class="item-desc">${item.desc}</div>
                 </div>
               `).join("")}
             </div>
           </section>
         `;
       });
-      containerEl.innerHTML = html || `<p style="text-align:center; padding:40px; color:#888;">Không tìm thấy món phù hợp.</p>`;
+
+      containerEl.innerHTML = html || `<p style="text-align:center; padding:40px; color:#617063;">Không tìm thấy món phù hợp.</p>`;
     }
 
     searchEl.addEventListener("input", renderMenu);
