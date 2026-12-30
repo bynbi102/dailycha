@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Cacao Của Bạn</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1c1410;
+      --text-muted: #6b635e;
+      --primary: #3b1e0e;
+      --border: #eae6e3;
+      --badge-bg: #fff3e0;
+      --badge-text: #8d4e00;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 60px; }
+
+    .header {
+      position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); z-index: 100;
+    }
+    .logo { font-size: 24px; font-weight: 900; color: var(--primary); text-decoration: none; }
+    .search-box {
+      flex: 1; display: flex; align-items: center; background: #f5f3f2; border-radius: 999px; padding: 8px 14px;
+    }
+    .search-box input {
+      border: none; background: transparent; outline: none; width: 100%; font-size: 14px; margin-left: 6px;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
+    .shop-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+    .shop-name { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .shop-info { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+    .status-open { color: #2e7d32; font-weight: 600; }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 20px 0 10px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .section-header { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 4px; }
+    .section-title { font-size: 20px; font-weight: 700; }
+    .section-count { font-size: 13px; color: var(--text-muted); }
+    .section-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 640px) { .menu-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px; background: #fff;
+    }
+    .badge {
+      display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700;
+      background: var(--badge-bg); color: var(--badge-text); padding: 3px 8px; border-radius: 6px; margin-bottom: 6px;
+    }
+    .item-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .item-desc {
+      font-size: 13px; color: var(--text-muted); line-height: 1.45; margin-bottom: 12px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .item-price { font-size: 15px; font-weight: 700; }
+    .out-of-stock { opacity: 0.55; }
+    .out-label { font-size: 12px; color: #c62828; font-weight: 600; margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="#" class="logo">tenquan</a>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Tìm món...">
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="shop-meta">Cacao · Latte · Thạch trà</div>
+    <h1 class="shop-name">Tên Quán Của Bạn</h1>
+    <div class="shop-info">
+      <div>📍 Địa chỉ quán của bạn</div>
+      <div><span class="status-open">● Đang mở</span> · 9h30 – 21h</div>
+      <div>T2–T7: 9h30 – 21h · CN: 9h30 – 17h</div>
+    </div>
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div id="menuContainer"></div>
+  </main>
+
+  <script>
+    const menuData = [
+      {
+        category: "Cacao",
+        desc: "Cacao đậm vị, béo vừa và pha mới mỗi ngày.",
+        items: [
+          { name: "Cacao đá nguyên chất", desc: "Cacao Trinitario đắng đậm, ít ngọt.", price: "35.000 ₫", badge: "Bán chạy" },
+          { name: "Cacao Latte", desc: "Sữa tươi béo nhẹ hòa quyện cùng cacao.", price: "38.000 ₫", badge: "Được yêu thích" },
+          { name: "Cacao kem sữa", desc: "Kem sữa mặn béo mịn phủ trên nền cacao.", price: "42.000 ₫", soldOut: true }
+        ]
+      }
+    ];
+
+    let activeCategory = "Tất cả";
+    const tabsEl = document.getElementById("categoryTabs");
+    const containerEl = document.getElementById("menuContainer");
+    const searchEl = document.getElementById("searchInput");
+
+    function renderTabs() {
+      const cats = ["Tất cả", ...menuData.map(g => g.category)];
+      tabsEl.innerHTML = cats.map(c =>
+        `<button class="tab-btn ${c === activeCategory ? 'active' : ''}" onclick="selectCategory('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const keyword = searchEl.value.toLowerCase().trim();
+      let html = "";
+      menuData.forEach(group => {
+        if (activeCategory !== "Tất cả" && group.category !== activeCategory) return;
+        const filtered = group.items.filter(item =>
+          item.name.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword)
+        );
+        if (!filtered.length) return;
+        html += `
+          <section>
+            <div class="section-header">
+              <h2 class="section-title">${group.category}</h2>
+              <span class="section-count">${filtered.length} món</span>
+            </div>
+            <p class="section-desc">${group.desc}</p>
+            <div class="menu-grid">
+              ${filtered.map(item => `
+                <div class="card ${item.soldOut ? 'out-of-stock' : ''}">
+                  <div>
+                    ${item.badge ? `<span class="badge">${item.badge}</span>` : ''}
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-desc">${item.desc}</div>
+                  </div>
+                  <div class="item-price">
+                    ${item.price}
+                    ${item.soldOut ? `<span class="out-label">Tạm hết</span>` : ''}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      });
+      containerEl.innerHTML = html || `<p style="text-align:center; padding:40px; color:#888;">Không tìm thấy món phù hợp.</p>`;
+    }
+
+    searchEl.addEventListener("input", renderMenu);
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
